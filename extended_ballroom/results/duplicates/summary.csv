@@ -1,0 +1,15 @@
+feature set,model,original macro-F1 (%),at -10% (%),at +10% (%),"mean change, stretch (pp)","mean change, round trip (pp)",caused by tempo (pp),"flip rate, stretch (%)"
+Timbral,Random Forest,50.7,47.5,47.7,-3.0,-7.5,4.5,19.7
+Timbral,SVM-RBF,53.8,49.4,49.3,-4.5,-10.9,6.4,22.1
+Rhythm,Random Forest,82.6,24.6,14.6,-39.6,-7.5,-32.1,52.0
+Rhythm,SVM-RBF,83.9,23.9,14.9,-39.2,-9.4,-29.8,49.2
+Tempo only,Random Forest,64.6,22.3,11.5,-35.8,-1.9,-33.9,65.1
+Tempo only,SVM-RBF,65.5,18.6,15.3,-37.0,-1.7,-35.3,66.2
+Tempo-free rhythm,Random Forest,70.2,39.3,49.6,-23.7,-27.8,4.1,46.1
+Tempo-free rhythm,SVM-RBF,73.0,41.1,52.6,-23.9,-26.0,2.2,42.9
+Tempo-free rhythm + tempo,Random Forest,83.5,38.4,32.5,-30.8,-12.6,-18.2,41.1
+Tempo-free rhythm + tempo,SVM-RBF,77.8,49.9,54.9,-20.9,-19.9,-1.0,38.5
+Timbral + rhythm,Random Forest,86.9,35.5,32.0,-28.0,-2.4,-25.7,36.6
+Timbral + rhythm,SVM-RBF,88.5,42.6,28.1,-26.3,-3.7,-22.6,31.7
+Timbral + tempo-free rhythm,Random Forest,76.0,61.6,65.4,-11.4,-13.7,2.4,25.8
+Timbral + tempo-free rhythm,SVM-RBF,79.9,63.5,67.0,-13.4,-17.0,3.5,25.9

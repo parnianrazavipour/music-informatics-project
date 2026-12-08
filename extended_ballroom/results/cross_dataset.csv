@@ -1,0 +1,15 @@
+feature set,model,macro-F1 (%),accuracy (%)
+Timbral,Random Forest,41.2,42.8
+Timbral,SVM-RBF,43.5,45.1
+Rhythm,Random Forest,77.6,77.8
+Rhythm,SVM-RBF,77.1,77.0
+Tempo only,Random Forest,60.3,61.6
+Tempo only,SVM-RBF,57.3,59.6
+Tempo-free rhythm,Random Forest,63.8,63.6
+Tempo-free rhythm,SVM-RBF,65.9,65.7
+Tempo-free rhythm + tempo,Random Forest,76.0,75.8
+Tempo-free rhythm + tempo,SVM-RBF,71.1,71.0
+Timbral + rhythm,Random Forest,79.9,80.2
+Timbral + rhythm,SVM-RBF,83.6,83.7
+Timbral + tempo-free rhythm,Random Forest,68.6,68.6
+Timbral + tempo-free rhythm,SVM-RBF,70.6,70.9

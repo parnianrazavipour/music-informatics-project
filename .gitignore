@@ -1,5 +1,6 @@
 # dataset (too big for git)
 BallroomData/
+ExtendedBallroomData/
 data1.tar.gz
 
 # course lab notebooks, only used as reference
@@ -19,3 +20,12 @@ DT2470/
 
 # features of all 13 versions, made by the timbral notebooks
 timbral_conditions.csv
+
+# local python environment
+.venv/
+
+extended_ballroom/results/all_versions_features.csv
+extended_ballroom/results/tau_hat_per_range.csv
+extended_ballroom/results/logs/
+extended_ballroom/results/logs_run_all.txt
+extended_ballroom/summary/
