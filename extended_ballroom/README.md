@@ -16,7 +16,7 @@ We use the 3,544 clips of the same eight dances as in Ballroom, with Slow waltz 
 
 ## Results
 
-Macro-F1 in %, tuned Random Forest / SVM. The tempo effect is the change under stretching minus the change in the round trip, in points.
+Macro-F1 in %, tuned Random Forest / SVM. Tempo effect = change when stretched − change in the round trip (stretched and then stretched back to the original tempo), in points.
 
 | Feature set | Ballroom | Extended Ballroom | Extended, +10% tempo | Tempo effect, Ballroom | Tempo effect, Extended |
 |---|---|---|---|---|---|
@@ -40,6 +40,8 @@ The results are close to those on Ballroom. The rhythm models lose about 30 poin
 ## MFCC only
 
 We also added MFCC only as a baseline for the timbral cues, with the mean and standard deviation of the 13 MFCCs. A second version leaves out the first coefficient (MFCC 0), because it measures the loudness of each frame rather than the sound colour. Gouyon (2005) also left it out for this reason.
+
+Macro-F1 in %, tuned Random Forest / SVM, with the tempo effect as defined above.
 
 | Feature set | Ballroom | Extended Ballroom | Tempo effect, Ballroom | Tempo effect, Extended |
 |---|---|---|---|---|
