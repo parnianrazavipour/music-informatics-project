@@ -102,3 +102,35 @@ handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c in MODELS]
 fig.legend(handles, [m for m, _ in MODELS], loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.05, 1, 1))
 fig.savefig(FIGURES / 'importance.png', dpi=220)
+
+MFCC_SETS = {'Timbral': ('#2f74d0', '-', '#2f74d0'), 'MFCC only': ('#2f74d0', '--', 'white'),
+             'MFCC only, without MFCC 0': ('#7b3fb5', '-', '#7b3fb5')}
+mfcc = {'Ballroom': pd.concat([ballroom_metrics(), pd.read_csv(MFCC / 'ballroom' / 'condition_metrics.csv')]),
+        'Extended Ballroom': pd.concat([pd.read_csv(EXTENDED / 'condition_metrics.csv'),
+                                        pd.read_csv(MFCC / 'extended' / 'condition_metrics.csv')])}
+fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.4), sharey=True)
+for row, (dataset, metrics) in enumerate(mfcc.items()):
+    metrics = metrics[(metrics['variant'] == 'Tuned') & (metrics['model'] == 'Random Forest')]
+    metrics = metrics.drop_duplicates(['fold', 'condition', 'feature_set'])
+    for col, (kind, title) in enumerate([('stretch', 'stretched (tempo changed)'), ('roundtrip', 'round trip (tempo restored)')]):
+        ax = axes[row, col]
+        for name, (color, style, face) in MFCC_SETS.items():
+            m = metrics[metrics['feature_set'] == name]
+            points = []
+            for x in X:
+                condition = 'original' if x == 0 else f'{kind}_{1 + x/100:.2f}'
+                f1 = 100*m.loc[m['condition'] == condition, 'macro_f1']
+                points.append((x, f1.mean(), f1.std()))
+            xs, ys, sd = zip(*points)
+            ax.errorbar(xs, ys, yerr=sd, color=color, ls=style, mfc=face, marker='o', ms=3.5, lw=1.5, capsize=2, label=name)
+        ax.set_xticks(X)
+        ax.set_ylim(30, 60)
+        ax.set_title(f'{dataset}, {title}', fontsize=9)
+        ax.grid(alpha=0.25)
+        if row == 1:
+            ax.set_xlabel('Stretch applied (%)')
+    axes[row, 0].set_ylabel('Macro-F1 (%)')
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.legend(handles, labels, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.01))
+fig.tight_layout(rect=(0, 0.05, 1, 1))
+fig.savefig(FIGURES / 'mfcc.png', dpi=220)

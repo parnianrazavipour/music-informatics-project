@@ -46,6 +46,10 @@ We also added MFCC only as a baseline for the timbral cues, with the mean and st
 | MFCC only | 46.8 / 47.3 | 52.0 / 53.1 | +2.7 / +3.1 | +6.6 / +5.2 |
 | MFCC only, without MFCC 0 | 46.7 / 45.6 | 48.2 / 50.1 | +0.8 / -0.1 | +1.0 / +1.0 |
 
+![MFCC only with and without MFCC 0 under stretching and round trip](figures/mfcc.png)
+
+Timbral, MFCC only and MFCC only without MFCC 0 on Ballroom (top) and Extended Ballroom (bottom), Random Forest. The y axis shows 30 to 60%.
+
 With all 13 coefficients the tempo effect is small but positive, which means the round trip lowers the results more than the stretching does. Each pass of the stretching lowers MFCC 0 by about half a standard deviation at every stretch rate, while the other coefficients barely change, and the round trip stretches twice. Without MFCC 0 both conditions lose about the same and the tempo effect is close to zero, as expected for features that cannot see the beat. These results show how much the sound colour tells about the dance, but not which instruments.
 
 The round trip alone costs the timbral set about 3 to 4 points on Ballroom but 7 to 11 points on Extended Ballroom, and MFCC only behaves the same way. Without MFCC 0 the round trip costs only about 1 point on both datasets, so this loss comes mostly from MFCC 0. To see how much of it comes from the phase vocoder, we will run all tests again with Rubber Band as a second stretching method.
