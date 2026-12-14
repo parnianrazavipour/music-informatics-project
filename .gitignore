@@ -29,3 +29,4 @@ extended_ballroom/results/tau_hat_per_range.csv
 extended_ballroom/results/logs/
 extended_ballroom/results/logs_run_all.txt
 extended_ballroom/summary/
+extended_ballroom/results/rubberband/*_features*.csv

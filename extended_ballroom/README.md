@@ -9,7 +9,7 @@ We use the 3,544 clips of the same eight dances as in Ballroom, with Slow waltz 
 ## Feature sets
 
 - Timbral: mean and standard deviation of 13 MFCCs, the zero-crossing rate and the spectral centroid (30 inputs)
-- Rhythm: the cyclic tempogram (15), PLP confidence and alignment (2) and the bar ratios (3)
+- Rhythm: the cyclic tempogram (15), PLP confidence and alignment (2) and the subharmonic ratios (3)
 - Tempo only: the estimated tempo `tau_hat`
 - Tempo-free rhythm: the rhythm set with the shifted cyclic tempogram, where the strongest bin is moved to the first position so that the tempo class is removed
 - Timbral + rhythm and Timbral + tempo-free rhythm: the two sets together
@@ -29,13 +29,26 @@ Macro-F1 in %, tuned Random Forest / SVM. The tempo effect is the change under s
 
 ![Macro-F1 under stretching and round trip](figures/stretch.png)
 
-Ballroom (top) and Extended Ballroom (bottom), Random Forest. The dotted line is chance level.
+Ballroom (top) and Extended Ballroom (bottom), Random Forest. The dashed line is MFCC only (see below) and the dotted line is chance level.
 
 ![Macro-F1 drop when one feature family is shuffled](figures/importance.png)
 
 Drop in macro-F1 when one feature family is shuffled, on Ballroom (top) and Extended Ballroom (bottom).
 
 The results are close to those on Ballroom. The rhythm models lose about 30 points because of the tempo and rely mostly on the cyclic tempogram, while the tempo-free sets show no tempo effect. Grouping the folds by album changes the results by about 1 point. Trained on Ballroom and tested on Extended Ballroom, the rhythm models reach 77 to 78% and the timbral models 41 to 44%.
+
+## MFCC only
+
+We also added MFCC only as a baseline for the timbral cues, with the mean and standard deviation of the 13 MFCCs. A second version leaves out the first coefficient (MFCC 0), because it measures the loudness of each frame rather than the sound colour. Gouyon (2005) also left it out for this reason.
+
+| Feature set | Ballroom | Extended Ballroom | Tempo effect, Ballroom | Tempo effect, Extended |
+|---|---|---|---|---|
+| MFCC only | 46.8 / 47.3 | 52.0 / 53.1 | +2.7 / +3.1 | +6.6 / +5.2 |
+| MFCC only, without MFCC 0 | 46.7 / 45.6 | 48.2 / 50.1 | +0.8 / -0.1 | +1.0 / +1.0 |
+
+With all 13 coefficients the tempo effect is small but positive, which means the round trip lowers the results more than the stretching does. Each pass of the stretching lowers MFCC 0 by about half a standard deviation at every stretch rate, while the other coefficients barely change, and the round trip stretches twice. Without MFCC 0 both conditions lose about the same and the tempo effect is close to zero, as expected for features that cannot see the beat. These results show how much the sound colour tells about the dance, but not which instruments.
+
+The round trip alone costs the timbral set about 3 to 4 points on Ballroom but 7 to 11 points on Extended Ballroom, and MFCC only behaves the same way. Without MFCC 0 the round trip costs only about 1 point on both datasets, so this loss comes mostly from MFCC 0. To see how much of it comes from the phase vocoder, we will run all tests again with Rubber Band as a second stretching method.
 
 ## Running it
 

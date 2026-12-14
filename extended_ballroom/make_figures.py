@@ -15,8 +15,9 @@ plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.righ
 
 NAMES = {'Rhythm (as before)': 'Rhythm', 'Rhythm, tempo removed': 'Tempo-free rhythm',
          'Timbral + rhythm, tempo removed': 'Timbral + tempo-free rhythm'}
-SETS = {'Rhythm': '#e4672e', 'Tempo only': '#1a9e77', 'Timbral': '#2f74d0',
+SETS = {'Rhythm': '#e4672e', 'Tempo only': '#1a9e77', 'Timbral': '#2f74d0', 'MFCC only': '#2f74d0',
         'Tempo-free rhythm': '#d9a20b', 'Timbral + tempo-free rhythm': '#c43b5b'}
+MFCC = HERE / 'results' / 'mfcc'
 X = [-10, -5, -2, 0, 2, 5, 10]
 MODELS = [('Random Forest', '#2f74d0'), ('SVM-RBF', '#e4672e')]
 
@@ -43,7 +44,13 @@ def ballroom_importance():
     return pd.concat(rows)
 
 
-stretch = {'Ballroom': ballroom_metrics(), 'Extended Ballroom': pd.read_csv(EXTENDED / 'condition_metrics.csv')}
+def with_mfcc(metrics, dataset):
+    mfcc = pd.read_csv(MFCC / dataset / 'condition_metrics.csv')
+    return pd.concat([metrics, mfcc[mfcc['feature_set'] == 'MFCC only']])
+
+
+stretch = {'Ballroom': with_mfcc(ballroom_metrics(), 'ballroom'),
+           'Extended Ballroom': with_mfcc(pd.read_csv(EXTENDED / 'condition_metrics.csv'), 'extended')}
 fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.4), sharey=True)
 for row, (dataset, metrics) in enumerate(stretch.items()):
     metrics = metrics[(metrics['variant'] == 'Tuned') & (metrics['model'] == 'Random Forest')]
@@ -57,7 +64,8 @@ for row, (dataset, metrics) in enumerate(stretch.items()):
                 f1 = 100*m.loc[m['condition'] == condition, 'macro_f1']
                 points.append((x, f1.mean(), f1.std()))
             xs, ys, sd = zip(*points)
-            ax.errorbar(xs, ys, yerr=sd, color=color, marker='o', ms=3.5, lw=1.5, capsize=2, label=name)
+            ax.errorbar(xs, ys, yerr=sd, color=color, marker='o', ms=3.5, lw=1.5, capsize=2, label=name,
+                        ls='--' if name == 'MFCC only' else '-', mfc='white' if name == 'MFCC only' else color)
         ax.axhline(12.5, color='grey', ls=':', lw=1)
         ax.set_xticks(X)
         ax.set_ylim(0, 100)
@@ -74,6 +82,7 @@ fig.savefig(FIGURES / 'stretch.png', dpi=220)
 importance = {'Ballroom': ballroom_importance(), 'Extended Ballroom': pd.read_csv(EXTENDED / 'importance.csv')}
 panels = ['Rhythm', 'Timbral + rhythm', 'Timbral + tempo-free rhythm']
 order = ['Cyclic tempogram', 'Shifted cyclic tempogram', 'PLP', 'Bar ratios', 'MFCC', 'Spectral centroid', 'Zero-crossing rate']
+labels = [name.replace('Bar ratios', 'Subharmonic ratios') for name in order]
 fig, axes = plt.subplots(2, 3, figsize=(7.2, 5.4), sharex=True, sharey=True)
 for row, (dataset, table) in enumerate(importance.items()):
     for ax, panel in zip(axes[row], panels):
@@ -84,7 +93,7 @@ for row, (dataset, table) in enumerate(importance.items()):
                     r = d.loc[(model, family)]
                     ax.barh(i - 0.2 + 0.4*k, 100*r['mean'], height=0.38, xerr=100*r['std'], color=color, capsize=1.5)
         ax.set_yticks(range(len(order)))
-        ax.set_yticklabels(order)
+        ax.set_yticklabels(labels)
         ax.set_ylim(len(order) - 0.5, -0.5)
         ax.set_title(f'{dataset}\n{panel}', fontsize=8.5)
         ax.grid(axis='x', alpha=0.25)

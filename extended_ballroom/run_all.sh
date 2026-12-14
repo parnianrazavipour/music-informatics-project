@@ -11,4 +11,7 @@ $PY -W ignore extended_ballroom/run_experiments.py extract --tactus-max ${RANGE#
 $PY -W ignore extended_ballroom/run_experiments.py evaluate > $LOGS/evaluate.log 2>&1
 $PY -W ignore extended_ballroom/run_experiments.py evaluate-album > $LOGS/evaluate_album.log 2>&1
 $PY -W ignore extended_ballroom/run_experiments.py cross-dataset > $LOGS/cross_dataset.log 2>&1
+$PY -W ignore extended_ballroom/run_experiments.py mfcc > $LOGS/mfcc.log 2>&1
+$PY -W ignore extended_ballroom/run_experiments.py extract-rubberband > $LOGS/extract_rubberband.log 2>&1
+$PY -W ignore extended_ballroom/run_experiments.py evaluate-rubberband > $LOGS/evaluate_rubberband.log 2>&1
 $PY extended_ballroom/make_figures.py
