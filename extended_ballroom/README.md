@@ -48,7 +48,7 @@ We also added MFCC only as a baseline for the timbral cues, with the mean and st
 
 ![MFCC only with and without MFCC 0 under stretching and round trip](figures/mfcc.png)
 
-Timbral, MFCC only and MFCC only without MFCC 0 on Ballroom (top) and Extended Ballroom (bottom), Random Forest. The y axis shows 30 to 60%.
+Timbral, MFCC only and MFCC only without MFCC 0 on Ballroom (top) and Extended Ballroom (bottom), Random Forest.
 
 With all 13 coefficients the tempo effect is small but positive, which means the round trip lowers the results more than the stretching does. Each pass of the stretching lowers MFCC 0 by about half a standard deviation at every stretch rate, while the other coefficients barely change, and the round trip stretches twice. Without MFCC 0 both conditions lose about the same and the tempo effect is close to zero, as expected for features that cannot see the beat.
 
