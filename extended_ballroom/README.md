@@ -41,12 +41,14 @@ The results are close to those on Ballroom. The rhythm models lose about 30 poin
 
 We also added MFCC only as a baseline for the timbral cues, with the mean and standard deviation of the 13 MFCCs. A second version leaves out the first coefficient (MFCC 0), because it measures the loudness of each frame rather than the sound colour. Gouyon (2005) also left it out for this reason.
 
-Macro-F1 in %, tuned Random Forest / SVM, with the tempo effect as defined above.
+Macro-F1 in %, tuned Random Forest / SVM.
 
 | Feature set | Ballroom | Extended Ballroom | Tempo effect, Ballroom | Tempo effect, Extended |
 |---|---|---|---|---|
 | MFCC only | 46.8 / 47.3 | 52.0 / 53.1 | +2.7 / +3.1 | +6.6 / +5.2 |
 | MFCC only, without MFCC 0 | 46.7 / 45.6 | 48.2 / 50.1 | +0.8 / -0.1 | +1.0 / +1.0 |
+
+Tempo effect = change when stretched − change in the round trip (stretched and then stretched back to the original tempo), in points.
 
 ![MFCC only with and without MFCC 0 under stretching and round trip](figures/mfcc.png)
 
